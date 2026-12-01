@@ -75,3 +75,18 @@ Konfigurasi meliputi:
 - **includeSubdomains**: Mengatur apakah izin berlaku untuk subdomain atau tidak.
 
 Konfigurasi ini bertujuan membatasi penggunaan koneksi HTTP hanya pada alamat backend lokal selama proses pengembangan.
+
+## 6. Penambahan String Resources
+**Tanggal: 1 Desember 2026**
+
+Pada tahap ini ditambahkan berbagai teks pada `strings.xml` untuk kebutuhan tampilan aplikasi PocketPal.
+
+String resources mencakup:
+- **Formulir**: Username, email, password, dan konfirmasi password.
+- **Login dan Register**: Judul halaman, tombol, serta pesan keberhasilan pendaftaran.
+- **Validasi**: Pesan kesalahan untuk username, email, password, dan konfirmasi password.
+- **Home dan Navigasi**: Sambutan pengguna, informasi peran, serta menu navigasi.
+- **Judul Layar**: Nama halaman adopsi, hewan, jurnal, reward, laporan, dan admin.
+- **Pesan Umum dan Error**: Tombol kembali, pencarian, data kosong, serta pesan kesalahan server dan jaringan.
+
+Penggunaan `strings.xml` bertujuan memusatkan teks aplikasi agar lebih mudah dikelola dan digunakan kembali pada antarmuka Jetpack Compose.
