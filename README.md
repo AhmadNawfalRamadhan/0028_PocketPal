@@ -41,7 +41,7 @@ Terdapat dua konfigurasi URL berdasarkan jenis build:
 
 Pemisahan URL bertujuan agar aplikasi dapat menggunakan server lokal selama pengembangan dan server produksi ketika aplikasi dirilis.
 
-4. Konfigurasi AndroidManifest.xml
+## 4. Konfigurasi AndroidManifest.xml
 
 Tanggal: 1 Desember 2026
 
