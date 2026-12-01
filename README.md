@@ -62,3 +62,16 @@ Konfigurasi meliputi:
 - WindowSoftInputMode: Menyesuaikan tampilan ketika keyboard muncul.
 
 - Konfigurasi ini bertujuan mempersiapkan aplikasi agar dapat berjalan dengan baik dan mendukung komunikasi dengan backend.
+
+## 5. Konfigurasi Network Security
+**Tanggal: 1 Desember 2026**
+
+Pada tahap ini dibuat file `network_security_config.xml` untuk mengatur keamanan koneksi jaringan aplikasi.
+
+Konfigurasi meliputi:
+
+- **base-config**: Menonaktifkan koneksi HTTP yang tidak terenkripsi secara default.
+- **domain-config**: Mengizinkan koneksi HTTP khusus ke `10.0.2.2` untuk mengakses backend lokal melalui Android Emulator.
+- **includeSubdomains**: Mengatur apakah izin berlaku untuk subdomain atau tidak.
+
+Konfigurasi ini bertujuan membatasi penggunaan koneksi HTTP hanya pada alamat backend lokal selama proses pengembangan.
