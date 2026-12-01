@@ -49,16 +49,16 @@ Pada tahap ini dilakukan konfigurasi AndroidManifest.xml untuk mengatur kebutuha
 
 Konfigurasi meliputi:
 
-INTERNET Permission: Mengizinkan aplikasi mengakses internet untuk terhubung dengan backend API.
+- INTERNET Permission: Mengizinkan aplikasi mengakses internet untuk terhubung dengan backend API.
 
-Application Class: Menghubungkan aplikasi dengan AplikasiPocketPal untuk inisialisasi kebutuhan aplikasi.
+- Application Class: Menghubungkan aplikasi dengan AplikasiPocketPal untuk inisialisasi kebutuhan aplikasi.
 
-Network Security Config: Mengatur keamanan koneksi jaringan aplikasi.
+- Network Security Config: Mengatur keamanan koneksi jaringan aplikasi.
 
-Application Theme dan Icon: Mengatur tema dan ikon aplikasi.
+- Application Theme dan Icon: Mengatur tema dan ikon aplikasi.
 
-MainActivity: Menentukan halaman utama yang dijalankan saat aplikasi dibuka.
+- MainActivity: Menentukan halaman utama yang dijalankan saat aplikasi dibuka.
 
-WindowSoftInputMode: Menyesuaikan tampilan ketika keyboard muncul.
+- WindowSoftInputMode: Menyesuaikan tampilan ketika keyboard muncul.
 
-Konfigurasi ini bertujuan mempersiapkan aplikasi agar dapat berjalan dengan baik dan mendukung komunikasi dengan backend.
+- Konfigurasi ini bertujuan mempersiapkan aplikasi agar dapat berjalan dengan baik dan mendukung komunikasi dengan backend.
