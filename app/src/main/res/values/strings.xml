@@ -1,3 +1,70 @@
 <resources>
     <string name="app_name">PocketPal</string>
+
+    <!-- Form -->
+    <string name="username">Username</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="konfirmasi_password">Konfirmasi password</string>
+    <string name="tampilkan_password">Tampilkan password</string>
+    <string name="sembunyikan_password">Sembunyikan password</string>
+
+    <!-- Login dan Register -->
+    <string name="judul_login">Masuk ke PocketPal</string>
+    <string name="label_identifier">Email atau username</string>
+    <string name="tombol_masuk">Masuk</string>
+    <string name="ke_register">Belum punya akun? Daftar</string>
+    <string name="judul_register">Buat akun baru</string>
+    <string name="tombol_daftar">Daftar</string>
+    <string name="sukses_daftar">Pendaftaran berhasil, silakan masuk</string>
+    <string name="ke_login">Sudah punya akun? Masuk</string>
+
+    <!-- Validasi (REQ-AUTH-01) -->
+    <string name="err_wajib">Wajib diisi</string>
+    <string name="err_username">3 sampai 20 karakter: huruf, angka, atau underscore</string>
+    <string name="err_email">Format email tidak valid</string>
+    <string name="err_password">Minimal 8 karakter, mengandung huruf dan angka</string>
+    <string name="err_konfirmasi">Konfirmasi password tidak sama</string>
+
+    <!-- Home -->
+    <string name="sambutan">Selamat datang di PocketPal</string>
+    <string name="label_peran">Peran: %1$s</string>
+    <string name="keluar">Keluar</string>
+
+    <!-- Navigasi -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_hewan">Hewan</string>
+    <string name="nav_toko">Toko</string>
+    <string name="nav_inventori">Inventori</string>
+    <string name="nav_profil">Profil</string>
+    <string name="nav_admin">Admin</string>
+
+    <!-- Judul layar -->
+    <string name="judul_adopsi">Adopsi Hewan</string>
+    <string name="judul_detail_hewan">Detail Hewan</string>
+    <string name="judul_edit_hewan">Ubah Hewan</string>
+    <string name="judul_jurnal">Jurnal Aktivitas</string>
+    <string name="judul_detail_item">Detail Item</string>
+    <string name="judul_reward">Reward</string>
+    <string name="judul_laporan">Laporan Tersimpan</string>
+    <string name="judul_admin_spesies">Kelola Spesies</string>
+    <string name="judul_admin_item">Kelola Item</string>
+    <string name="judul_admin_reward">Kelola Reward</string>
+    <string name="judul_admin_pengguna">Kelola Pengguna</string>
+    <string name="placeholder_segera">Layar ini akan dikerjakan pada tahap berikutnya</string>
+
+    <!-- Umum -->
+    <string name="kembali">Kembali</string>
+    <string name="coba_lagi">Coba lagi</string>
+    <string name="batal">Batal</string>
+    <string name="ya">Ya</string>
+    <string name="cari">Cari</string>
+    <string name="hapus_pencarian">Hapus pencarian</string>
+    <string name="data_kosong">Belum ada data</string>
+    <string name="deskripsi_stat">%1$s %2$d dari 100</string>
+
+    <!-- Pesan error (dipakai PemetaError) -->
+    <string name="err_server">Terjadi kesalahan pada server (%1$d)</string>
+    <string name="err_jaringan">Tidak ada koneksi atau server tidak dapat dijangkau.</string>
+    <string name="err_tak_terduga">Terjadi kesalahan tak terduga.</string>
 </resources>
