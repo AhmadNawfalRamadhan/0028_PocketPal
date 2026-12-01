@@ -41,12 +41,24 @@ Terdapat dua konfigurasi URL berdasarkan jenis build:
 
 Pemisahan URL bertujuan agar aplikasi dapat menggunakan server lokal selama pengembangan dan server produksi ketika aplikasi dirilis.
 
-## 4. Progress Selanjutnya
+4. Konfigurasi AndroidManifest.xml
 
-Tahapan pengembangan berikutnya:
+Tanggal: 1 Desember 2026
 
-- [ ] Membuat konfigurasi Retrofit dan OkHttp Client.
-- [ ] Membuat API Service untuk menghubungkan aplikasi dengan backend.
-- [ ] Mengimplementasikan DataStore Preferences.
-- [ ] Mengintegrasikan data API dengan ViewModel.
-- [ ] Mengimplementasikan navigasi dan antarmuka aplikasi.
+Pada tahap ini dilakukan konfigurasi AndroidManifest.xml untuk mengatur kebutuhan dasar aplikasi PocketPal.
+
+Konfigurasi meliputi:
+
+INTERNET Permission: Mengizinkan aplikasi mengakses internet untuk terhubung dengan backend API.
+
+Application Class: Menghubungkan aplikasi dengan AplikasiPocketPal untuk inisialisasi kebutuhan aplikasi.
+
+Network Security Config: Mengatur keamanan koneksi jaringan aplikasi.
+
+Application Theme dan Icon: Mengatur tema dan ikon aplikasi.
+
+MainActivity: Menentukan halaman utama yang dijalankan saat aplikasi dibuka.
+
+WindowSoftInputMode: Menyesuaikan tampilan ketika keyboard muncul.
+
+Konfigurasi ini bertujuan mempersiapkan aplikasi agar dapat berjalan dengan baik dan mendukung komunikasi dengan backend.
