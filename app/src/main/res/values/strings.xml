@@ -234,4 +234,14 @@
     <string name="buang_item">Buang item</string>
     <!-- Suara -->
     <string name="efek_suara">Efek suara</string>
+    <!-- Onboard -->
+    <string name="onboarding_lewati">Lewati</string>
+    <string name="onboarding_lanjut">Lanjut</string>
+    <string name="onboarding_mulai">Mulai</string>
+    <string name="onboarding_judul_1">Adopsi hewanmu</string>
+    <string name="onboarding_isi_1">Pilih spesies favoritmu, beri nama, lalu jadikan dia teman sehari-hari.</string>
+    <string name="onboarding_judul_2">Rawat tiap hari</string>
+    <string name="onboarding_isi_2">Beri makan, mandikan, ajak bermain, dan tidurkan. Statnya turun seiring waktu, jadi jangan sampai lupa.</string>
+    <string name="onboarding_judul_3">Belanja dan reward</string>
+    <string name="onboarding_isi_3">Beli item di toko, naikkan level, lalu klaim reward untuk dapat koin dan item.</string>
 </resources>
