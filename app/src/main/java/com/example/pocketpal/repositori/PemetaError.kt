@@ -19,8 +19,8 @@ class PemetaError(
                 runCatching { json.decodeFromString<ErrorResponse>(it) }.getOrNull()
             }
             val rincian = respon?.errors?.mapNotNull { it.message }?.distinct()?.joinToString("\n")
-            rincian?.takeIf { it.isNotBlank() }
-                ?: respon?.message
+            respon?.message?.takeIf { it.isNotBlank() }
+                ?: rincian?.takeIf { it.isNotBlank() }
                 ?: context.getString(R.string.err_server, t.code())
         }
         is IOException -> context.getString(R.string.err_jaringan)

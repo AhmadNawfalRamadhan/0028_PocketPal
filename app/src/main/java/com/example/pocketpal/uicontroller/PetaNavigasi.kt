@@ -22,6 +22,7 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.pocketpal.modeldata.Role
+import com.example.pocketpal.suara.EfekSuaraNavigasi
 import com.example.pocketpal.uicontroller.route.*
 import com.example.pocketpal.view.HalamanAdopsi
 import com.example.pocketpal.view.HalamanDaftarHewan
@@ -34,12 +35,33 @@ import com.example.pocketpal.view.HalamanSplash
 import com.example.pocketpal.view.komponen.TampilanMemuat
 import com.example.pocketpal.viewmodel.PenyediaViewModel
 import com.example.pocketpal.viewmodel.SesiViewModel
+import com.example.pocketpal.view.HalamanDetailItem
+import com.example.pocketpal.view.HalamanInventori
+import com.example.pocketpal.view.HalamanToko
+import com.example.pocketpal.view.HalamanAdmin
+import com.example.pocketpal.view.HalamanAdminItem
+import com.example.pocketpal.view.HalamanAdminPengguna
+import com.example.pocketpal.view.HalamanAdminReward
+import com.example.pocketpal.view.HalamanAdminSpesies
+import com.example.pocketpal.view.HalamanJurnal
+import com.example.pocketpal.view.HalamanLaporan
+import com.example.pocketpal.view.HalamanProfil
+import com.example.pocketpal.view.HalamanReward
 
 @Composable
 fun AplikasiPocketPalUI(
     navController: NavHostController = rememberNavController(),
     sesi: SesiViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
+    EfekSuaraNavigasi(
+        navController = navController,
+        rutaTab = setOf(
+            DestinasiHome.route, DestinasiDaftarHewan.route, DestinasiToko.route,
+            DestinasiInventori.route, DestinasiProfil.route
+        ),
+        abaikan = setOf(DestinasiSplash.route, DestinasiLogin.route, DestinasiRegister.route)
+    )
+
     val sudahLogin by sesi.sudahLogin.collectAsStateWithLifecycle()
     val peran by sesi.peran.collectAsStateWithLifecycle()
     val backStack by navController.currentBackStackEntryAsState()
@@ -158,7 +180,14 @@ private fun NavGraphBuilder.grafUtama(
     navigation(startDestination = DestinasiHome.route, route = GrafNavigasi.UTAMA) {
 
         // ----- Tab utama
-        composable(DestinasiHome.route) { HalamanHome(peran = peran, onKeluar = onKeluar) }
+        composable(DestinasiHome.route) {
+            HalamanHome(
+                onBukaHewan = { id -> navController.navigate(DestinasiDetailHewan.buatRute(id)) },
+                onAdopsi = { navController.navigate(DestinasiAdopsiHewan.route) },
+                onKeReward = { navController.navigate(DestinasiReward.route) },
+                onKeToko = { navController.pindahTab(DestinasiToko.route) }
+            )
+        }
         composable(DestinasiDaftarHewan.route) {
             HalamanDaftarHewan(
                 onAdopsi = { navController.navigate(DestinasiAdopsiHewan.route) },
@@ -166,13 +195,19 @@ private fun NavGraphBuilder.grafUtama(
             )
         }
         composable(DestinasiToko.route) {
-            HalamanPlaceholder(stringResource(DestinasiToko.titleRes))
+            HalamanToko(
+                onBukaItem = { id -> navController.navigate(DestinasiDetailItem.buatRute(id)) }
+            )
         }
         composable(DestinasiInventori.route) {
-            HalamanPlaceholder(stringResource(DestinasiInventori.titleRes))
+            HalamanInventori(onKeToko = { navController.pindahTab(DestinasiToko.route) })
         }
         composable(DestinasiProfil.route) {
-            HalamanPlaceholder(stringResource(DestinasiProfil.titleRes))
+            HalamanProfil(
+                onKeluar = onKeluar,
+                onKeReward = { navController.navigate(DestinasiReward.route) },
+                onKeLaporan = { navController.navigate(DestinasiLaporan.route) }
+            )
         }
 
         // ----- Layar turunan
@@ -197,43 +232,39 @@ private fun NavGraphBuilder.grafUtama(
             HalamanPlaceholder(stringResource(DestinasiEditHewan.titleRes), kembali)
         }
         composable(DestinasiJurnal.route, arguments = argHewan) {
-            HalamanPlaceholder(stringResource(DestinasiJurnal.titleRes), kembali)
+            HalamanJurnal(onKembali = kembali)
         }
         composable(DestinasiDetailItem.route, arguments = argItem) {
-            HalamanPlaceholder(stringResource(DestinasiDetailItem.titleRes), kembali)
+            HalamanDetailItem(
+                onKembali = kembali,
+                onKeInventori = { navController.pindahTab(DestinasiInventori.route) }
+            )
         }
-        composable(DestinasiReward.route) {
-            HalamanPlaceholder(stringResource(DestinasiReward.titleRes), kembali)
-        }
-        composable(DestinasiLaporan.route) {
-            HalamanPlaceholder(stringResource(DestinasiLaporan.titleRes), kembali)
-        }
+        composable(DestinasiReward.route) { HalamanReward(onKembali = kembali) }
+        composable(DestinasiLaporan.route) { HalamanLaporan(onKembali = kembali) }
 
         // ----- Rute Admin: dijaga peran
         composable(DestinasiAdmin.route) {
             PenjagaAdmin(peran, navController) {
-                HalamanPlaceholder(stringResource(DestinasiAdmin.titleRes))
+                HalamanAdmin(
+                    onKeSpesies = { navController.navigate(DestinasiAdminSpesies.route) },
+                    onKeItem = { navController.navigate(DestinasiAdminItem.route) },
+                    onKeReward = { navController.navigate(DestinasiAdminReward.route) },
+                    onKePengguna = { navController.navigate(DestinasiAdminPengguna.route) }
+                )
             }
         }
         composable(DestinasiAdminSpesies.route) {
-            PenjagaAdmin(peran, navController) {
-                HalamanPlaceholder(stringResource(DestinasiAdminSpesies.titleRes), kembali)
-            }
+            PenjagaAdmin(peran, navController) { HalamanAdminSpesies(onKembali = kembali) }
         }
         composable(DestinasiAdminItem.route) {
-            PenjagaAdmin(peran, navController) {
-                HalamanPlaceholder(stringResource(DestinasiAdminItem.titleRes), kembali)
-            }
+            PenjagaAdmin(peran, navController) { HalamanAdminItem(onKembali = kembali) }
         }
         composable(DestinasiAdminReward.route) {
-            PenjagaAdmin(peran, navController) {
-                HalamanPlaceholder(stringResource(DestinasiAdminReward.titleRes), kembali)
-            }
+            PenjagaAdmin(peran, navController) { HalamanAdminReward(onKembali = kembali) }
         }
         composable(DestinasiAdminPengguna.route) {
-            PenjagaAdmin(peran, navController) {
-                HalamanPlaceholder(stringResource(DestinasiAdminPengguna.titleRes), kembali)
-            }
+            PenjagaAdmin(peran, navController) { HalamanAdminPengguna(onKembali = kembali) }
         }
     }
 }
