@@ -6,28 +6,22 @@ plugins {
 
 android {
     namespace = "com.example.pocketpal"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.pocketpal"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:3000/api/\"")
+        buildConfigField("String", "BASE_URL", "\"http://127.0.0.1:3000/api/\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            optimization {
-                enable = false
-                buildConfigField("String", "BASE_URL", "\"https://GANTI-DOMAIN-ANDA/api/\"")
-            }
+            isMinifyEnabled = false
+            buildConfigField("String", "BASE_URL", "\"https://10.69.15.86/api/\"")
         }
     }
     compileOptions {
