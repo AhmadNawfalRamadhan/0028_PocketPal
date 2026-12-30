@@ -119,4 +119,119 @@
     <string name="efek_bahagia">Bahagia %1$+d</string>
     <string name="efek_bersih">Bersih %1$+d</string>
     <string name="efek_energi">Energi %1$+d</string>
+    <!-- Toko dan inventori -->
+    <string name="cari_item">Cari item</string>
+    <string name="kategori_semua">Semua</string>
+    <string name="kategori_food">Makanan</string>
+    <string name="kategori_toy">Mainan</string>
+    <string name="kategori_hygiene">Kebersihan</string>
+    <string name="kategori_special">Spesial</string>
+    <string name="saldo_koin">Koin: %1$d</string>
+    <string name="item_tak_ditemukan">Tidak ada item yang cocok</string>
+    <string name="efek_nilai">%1$s %2$+d</string>
+    <string name="label_jumlah">Jumlah</string>
+    <string name="total_harga">Total: %1$d koin</string>
+    <string name="koin_tidak_cukup">Koin tidak cukup</string>
+    <string name="item_nonaktif">Item ini tidak dijual lagi</string>
+    <string name="beli">Beli</string>
+    <string name="berhasil_beli">Berhasil membeli %1$s x%2$d. Sisa koin %3$d.</string>
+    <string name="dimiliki">Dimiliki: %1$d</string>
+    <string name="lihat_inventori">Lihat inventori</string>
+    <string name="inventori_kosong">Inventori kosong. Beli item di toko.</string>
+    <string name="buang">Buang</string>
+    <string name="judul_buang">Buang item</string>
+    <string name="pesan_buang">Berapa %1$s yang dibuang? (dimiliki %2$d)</string>
+    <string name="kurangi">Kurangi</string>
+    <string name="tambah">Tambah</string>
+    <!-- Jurnal -->
+    <string name="cari_jurnal">Cari catatan atau item</string>
+    <string name="jurnal_kosong">Belum ada aktivitas</string>
+    <string name="simpan_laporan">Simpan laporan CSV</string>
+    <string name="muat_lagi">Muat lagi</string>
+    <string name="laporan_tersimpan">Laporan tersimpan: %1$s</string>
+    <string name="ubah_catatan">Ubah catatan</string>
+    <string name="catatan">Catatan</string>
+    <string name="hapus">Hapus</string>
+    <string name="ubah">Ubah</string>
+    <string name="judul_hapus_aktivitas">Hapus aktivitas?</string>
+    <string name="pesan_hapus_aktivitas">Entri ini dihapus dari jurnal dan tidak dapat dibatalkan.</string>
+    <string name="xp_diperoleh">+%1$d XP</string>
+
+    <!-- Reward -->
+    <string name="cari_reward">Cari reward</string>
+    <string name="reward_kosong">Belum ada reward</string>
+    <string name="status_locked">Terkunci</string>
+    <string name="status_claimable">Bisa diklaim</string>
+    <string name="status_claimed">Diklaim</string>
+    <string name="klaim">Klaim</string>
+    <string name="cond_pet_level">Level tertinggi hewan</string>
+    <string name="cond_adopt_count">Jumlah adopsi</string>
+    <string name="cond_activity_count">Jumlah aktivitas</string>
+    <string name="progres_syarat">%1$s: %2$d/%3$d</string>
+    <string name="hadiah_koin">Hadiah: %1$d koin</string>
+    <string name="hadiah_koin_item">Hadiah: %1$d koin + %2$s x%3$d</string>
+    <string name="klaim_berhasil">Reward diklaim: +%1$d koin</string>
+    <string name="klaim_berhasil_item">Reward diklaim: +%1$d koin dan %2$s x%3$d</string>
+
+    <!-- Laporan -->
+    <string name="laporan_kosong">Belum ada laporan. Simpan dari halaman Jurnal.</string>
+    <string name="buka">Buka</string>
+    <string name="tutup">Tutup</string>
+    <string name="ukuran_kb">%1$.1f KB</string>
+    <string name="judul_hapus_laporan">Hapus laporan?</string>
+
+    <!-- Profil -->
+    <string name="ubah_profil">Ubah profil</string>
+    <string name="ganti_password">Ganti password</string>
+    <string name="password_lama">Password lama</string>
+    <string name="password_baru">Password baru</string>
+    <string name="pilih_foto">Pilih foto</string>
+    <string name="hapus_foto">Hapus foto</string>
+    <string name="foto_profil">Foto profil</string>
+    <string name="lihat_reward">Reward</string>
+    <string name="hapus_akun">Hapus akun</string>
+    <string name="judul_hapus_akun">Hapus akun?</string>
+    <string name="pesan_hapus_akun">Akun, hewan, inventori, dan semua datamu dihapus permanen. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="sukses_profil">Profil diperbarui</string>
+    <string name="sukses_password">Password diganti</string>
+    <string name="sukses_foto">Foto disimpan</string>
+    <string name="err_foto">Foto gagal disimpan</string>
+
+    <!-- Home -->
+    <string name="sambutan_nama">Halo, %1$s!</string>
+    <string name="butuh_perhatian">Butuh perhatian</string>
+    <string name="jumlah_hewan">Kamu merawat %1$d hewan</string>
+
+    <!-- Admin -->
+    <string name="tambah_spesies">Tambah spesies</string>
+    <string name="tambah_item">Tambah item</string>
+    <string name="tambah_reward">Tambah reward</string>
+    <string name="cari_pengguna">Cari username atau email</string>
+    <string name="nonaktifkan">Nonaktifkan</string>
+    <string name="aktifkan">Aktifkan</string>
+    <string name="status_nonaktif">Nonaktif</string>
+    <string name="jadikan_admin">Jadikan Admin</string>
+    <string name="jadikan_user">Jadikan User</string>
+    <string name="judul_hapus_data">Hapus data?</string>
+    <string name="pesan_hapus_data">%1$s akan dihapus. Data yang masih dipakai hanya dinonaktifkan oleh server.</string>
+    <string name="judul_ubah_peran">Ubah peran?</string>
+    <string name="pesan_ubah_peran">%1$s akan menjadi %2$s.</string>
+    <string name="info_mode">Berhasil, status: %1$s</string>
+    <string name="f_nama">Nama</string>
+    <string name="f_deskripsi">Deskripsi</string>
+    <string name="f_harga">Harga (koin)</string>
+    <string name="f_url_gambar">URL gambar (opsional)</string>
+    <string name="f_kategori">Kategori</string>
+    <string name="f_aktif">Aktif</string>
+    <string name="f_jenis_syarat">Jenis syarat</string>
+    <string name="f_nilai_syarat">Nilai syarat</string>
+    <string name="f_koin_hadiah">Koin hadiah</string>
+    <string name="f_id_item_hadiah">ID item hadiah (opsional)</string>
+    <string name="f_jumlah_item_hadiah">Jumlah item hadiah</string>
+    <string name="admin_peran">Peran: %1$s</string>
+    <string name="admin_syarat">%1$s: %2$d</string>
+    <string name="menu_admin_info">Kelola data master. Hak akses ditegakkan oleh server.</string>
+    <string name="buang_item">Buang item</string>
+    <!-- Suara -->
+    <string name="efek_suara">Efek suara</string>
 </resources>
