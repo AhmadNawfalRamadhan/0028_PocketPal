@@ -28,6 +28,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import com.example.pocketpal.suara.LocalSuara
+import com.example.pocketpal.suara.Suara
 import com.example.pocketpal.ui.theme.BentukMiring
 import com.example.pocketpal.ui.theme.bayanganKeras
 
@@ -87,8 +89,9 @@ fun TombolMiring(
     aktif: Boolean = true
 ) {
     val skema = MaterialTheme.colorScheme
+    val suara = LocalSuara.current
     Surface(
-        onClick = onClick,
+        onClick = { suara?.putar(Suara.KLIK); onClick() },
         enabled = aktif && !memuat,
         modifier = modifier.heightIn(min = 48.dp),
         shape = BentukMiring(10.dp),
@@ -110,6 +113,7 @@ fun TombolMiring(
             }
         }
     }
+
 }
 
 @Composable
@@ -121,13 +125,18 @@ fun PilihanMiring(
 ) {
     val skema = MaterialTheme.colorScheme
     val bentuk = BentukMiring(8.dp)
+    val suara = LocalSuara.current
     Box(
         modifier
             .heightIn(min = 48.dp)
             .clip(bentuk)
             .background(if (terpilih) skema.primary else skema.surface)
             .border(2.dp, skema.outline, bentuk)
-            .selectable(selected = terpilih, onClick = onClick, role = Role.RadioButton)
+            .selectable(
+                selected = terpilih,
+                onClick = { if (!terpilih) suara?.putar(Suara.PILIH); onClick() },
+                role = Role.RadioButton
+            )
             .padding(horizontal = 18.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center
     ) {
