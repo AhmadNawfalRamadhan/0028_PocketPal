@@ -32,7 +32,7 @@ import com.example.pocketpal.modeldata.DataSpecies
 fun KartuHewan(hewan: DataPet, onClick: () -> Unit, modifier: Modifier = Modifier) {
     PanelMiring(modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Pets, contentDescription = null, modifier = Modifier.size(36.dp))
+            VisualHewan(hewan.speciesName, hewan.mood, hewan.sleeping, ukuran = 56.dp, animasi = false)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -76,7 +76,7 @@ fun KartuSpesies(
 ) {
     PanelMiring(modifier.fillMaxWidth(), terpilih = terpilih, onClick = onPilih) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Pets, contentDescription = null, modifier = Modifier.size(32.dp))
+            VisualHewan(spesies.name, "Senang", false, ukuran = 48.dp, animasi = false)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(spesies.name, style = MaterialTheme.typography.titleMedium)
