@@ -14,6 +14,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import com.example.pocketpal.penyimpanan.PenyimpananFile
 import retrofit2.Retrofit
 import java.util.concurrent.TimeUnit
 
@@ -22,7 +23,14 @@ interface ContainerApp {
     val repositoryAuth: RepositoryAuth
     val repositoryHewan: RepositoryHewan
     val repositoryInventori: RepositoryInventori
+    val repositoryToko: RepositoryToko
+    val repositoryJurnal: RepositoryJurnal
+    val repositoryReward: RepositoryReward
+    val repositoryProfil: RepositoryProfil
+    val repositoryAdmin: RepositoryAdmin
+    val penyimpananFile: PenyimpananFile
 }
+
 
 class DefaultContainerApp(private val context: Context) : ContainerApp {
 
@@ -83,6 +91,28 @@ class DefaultContainerApp(private val context: Context) : ContainerApp {
     override val repositoryInventori: RepositoryInventori by lazy {
         JaringanRepositoryInventori(servicePocketPal, pemetaError)
     }
+
+    override val repositoryToko: RepositoryToko by lazy {
+        JaringanRepositoryToko(servicePocketPal, pemetaError)
+    }
+
+    override val repositoryJurnal: RepositoryJurnal by lazy {
+        JaringanRepositoryJurnal(servicePocketPal, pemetaError)
+    }
+
+    override val repositoryReward: RepositoryReward by lazy {
+        JaringanRepositoryReward(servicePocketPal, pemetaError)
+    }
+
+    override val repositoryProfil: RepositoryProfil by lazy {
+        JaringanRepositoryProfil(servicePocketPal, pemetaError)
+    }
+
+    override val repositoryAdmin: RepositoryAdmin by lazy {
+        JaringanRepositoryAdmin(servicePocketPal, pemetaError)
+    }
+
+    override val penyimpananFile: PenyimpananFile by lazy { PenyimpananFile(context) }
 }
 
 class AplikasiPocketPal : Application() {
