@@ -2,6 +2,7 @@ package com.example.pocketpal.view
 
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,6 +54,7 @@ import com.example.pocketpal.view.komponen.DialogUbahNama
 import com.example.pocketpal.view.komponen.KontenStatus
 import com.example.pocketpal.view.komponen.PocketPalTopAppBar
 import com.example.pocketpal.view.komponen.TombolMiring
+import com.example.pocketpal.view.komponen.VisualHewan
 import com.example.pocketpal.viewmodel.DetailHewanViewModel
 import com.example.pocketpal.viewmodel.PenyediaViewModel
 import com.example.pocketpal.viewmodel.StatusUi
@@ -210,6 +212,14 @@ private fun IsiDetail(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            VisualHewan(
+                spesies = hewan.speciesName,
+                mood = hewan.mood,
+                tidur = hewan.sleeping,
+                ukuran = 180.dp
+            )
+        }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
