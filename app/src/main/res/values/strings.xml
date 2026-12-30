@@ -1,16 +1,15 @@
 <resources>
     <string name="app_name">PocketPal</string>
 
-    <!-- Form -->
+    <!-- Form dan auth -->
     <string name="username">Username</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="konfirmasi_password">Konfirmasi password</string>
     <string name="tampilkan_password">Tampilkan password</string>
     <string name="sembunyikan_password">Sembunyikan password</string>
-
-    <!-- Login dan Register -->
     <string name="judul_login">Masuk ke PocketPal</string>
+    <string name="tagline">Rawat teman virtualmu, setiap hari.</string>
     <string name="label_identifier">Email atau username</string>
     <string name="tombol_masuk">Masuk</string>
     <string name="ke_register">Belum punya akun? Daftar</string>
@@ -18,28 +17,22 @@
     <string name="tombol_daftar">Daftar</string>
     <string name="sukses_daftar">Pendaftaran berhasil, silakan masuk</string>
     <string name="ke_login">Sudah punya akun? Masuk</string>
-
-    <!-- Validasi (REQ-AUTH-01) -->
     <string name="err_wajib">Wajib diisi</string>
     <string name="err_username">3 sampai 20 karakter: huruf, angka, atau underscore</string>
     <string name="err_email">Format email tidak valid</string>
     <string name="err_password">Minimal 8 karakter, mengandung huruf dan angka</string>
     <string name="err_konfirmasi">Konfirmasi password tidak sama</string>
 
-    <!-- Home -->
+    <!-- Home dan navigasi -->
     <string name="sambutan">Selamat datang di PocketPal</string>
     <string name="label_peran">Peran: %1$s</string>
     <string name="keluar">Keluar</string>
-
-    <!-- Navigasi -->
     <string name="nav_home">Beranda</string>
     <string name="nav_hewan">Hewan</string>
     <string name="nav_toko">Toko</string>
     <string name="nav_inventori">Inventori</string>
     <string name="nav_profil">Profil</string>
     <string name="nav_admin">Admin</string>
-
-    <!-- Judul layar -->
     <string name="judul_adopsi">Adopsi Hewan</string>
     <string name="judul_detail_hewan">Detail Hewan</string>
     <string name="judul_edit_hewan">Ubah Hewan</string>
@@ -58,13 +51,72 @@
     <string name="coba_lagi">Coba lagi</string>
     <string name="batal">Batal</string>
     <string name="ya">Ya</string>
+    <string name="ok">OK</string>
     <string name="cari">Cari</string>
     <string name="hapus_pencarian">Hapus pencarian</string>
     <string name="data_kosong">Belum ada data</string>
     <string name="deskripsi_stat">%1$s %2$d dari 100</string>
+    <string name="simpan">Simpan</string>
+    <string name="mulai">Mulai</string>
 
-    <!-- Pesan error (dipakai PemetaError) -->
+    <!-- Pesan error -->
     <string name="err_server">Terjadi kesalahan pada server (%1$d)</string>
     <string name="err_jaringan">Tidak ada koneksi atau server tidak dapat dijangkau.</string>
     <string name="err_tak_terduga">Terjadi kesalahan tak terduga.</string>
+
+    <!-- Daftar hewan -->
+    <string name="cari_hewan">Cari nama hewan atau spesies</string>
+    <string name="adopsi_hewan">Adopsi hewan</string>
+    <string name="belum_punya_hewan">Kamu belum punya hewan. Adopsi satu untuk mulai merawat!</string>
+    <string name="hewan_tak_ditemukan">Tidak ada yang cocok dengan pencarian</string>
+    <string name="urut_terbaru">Terbaru</string>
+    <string name="urut_nama">Nama</string>
+    <string name="urut_level">Level</string>
+    <string name="info_hewan">%1$s · Level %2$d</string>
+    <string name="status_tidur">Tidur</string>
+
+    <!-- Adopsi -->
+    <string name="cari_spesies">Cari spesies</string>
+    <string name="harga_koin">%1$d koin</string>
+    <string name="info_adopsi_gratis">Hewan pertama gratis. Hewan berikutnya sesuai harga spesies.</string>
+    <string name="nama_hewan">Nama hewan</string>
+    <string name="tombol_adopsi">Adopsi</string>
+    <string name="err_pilih_spesies">Pilih salah satu spesies</string>
+    <string name="err_nama_hewan">Nama 2 sampai 20 karakter</string>
+
+    <!-- Detail hewan -->
+    <string name="label_kenyang">Kenyang</string>
+    <string name="label_bahagia">Bahagia</string>
+    <string name="label_bersih">Bersih</string>
+    <string name="label_energi">Energi</string>
+    <string name="level_label">Level %1$d</string>
+    <string name="xp_label">XP %1$d/%2$d</string>
+    <string name="deskripsi_xp">Level %1$d, XP %2$d dari %3$d</string>
+    <string name="usia_hari">Usia %1$d hari</string>
+    <string name="sisa_tidur">Bangun dalam %1$02d:%2$02d:%3$02d</string>
+    <string name="aksi_makan">Beri makan</string>
+    <string name="aksi_bersih">Bersihkan</string>
+    <string name="aksi_tidur">Istirahat</string>
+    <string name="aksi_main">Bermain</string>
+    <string name="buka_jurnal">Jurnal</string>
+    <string name="ubah_nama">Ubah nama</string>
+    <string name="lepas_hewan">Lepas</string>
+    <string name="judul_pilih_makanan">Pilih makanan</string>
+    <string name="judul_pilih_sabun">Pilih perlengkapan kebersihan</string>
+    <string name="judul_pilih_mainan">Pilih mainan (opsional)</string>
+    <string name="tanpa_item">Tanpa item</string>
+    <string name="ke_toko">Ke toko</string>
+    <string name="item_tak_ada">Kamu belum punya item yang cocok.</string>
+    <string name="jumlah_item">x%1$d</string>
+    <string name="judul_durasi_tidur">Lama istirahat</string>
+    <string name="durasi_menit">%1$d menit</string>
+    <string name="judul_lepas">Lepas hewan?</string>
+    <string name="pesan_lepas">%1$s akan dilepas dan riwayat perawatannya dihapus. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="judul_naik_level">Naik level!</string>
+    <string name="pesan_naik_level">Level %1$d menjadi level %2$d. Bonus %3$d koin.</string>
+    <string name="ringkasan_aktivitas">Kenyang %1$+d, Bahagia %2$+d, Bersih %3$+d, Energi %4$+d, XP +%5$d</string>
+    <string name="efek_kenyang">Kenyang %1$+d</string>
+    <string name="efek_bahagia">Bahagia %1$+d</string>
+    <string name="efek_bersih">Bersih %1$+d</string>
+    <string name="efek_energi">Energi %1$+d</string>
 </resources>
