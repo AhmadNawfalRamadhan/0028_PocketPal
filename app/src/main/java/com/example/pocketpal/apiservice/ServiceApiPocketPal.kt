@@ -14,9 +14,20 @@ interface ServiceApiPocketPal {
     @POST("auth/logout")
     suspend fun logout(@Body body: RequestRefresh): ApiResponse<Unit>
 
+    // ----- Profil
     @GET("users/me")
     suspend fun profilSaya(): ApiResponse<DataUser>
 
+    @PUT("users/me")
+    suspend fun ubahProfil(@Body body: RequestUpdateProfile): ApiResponse<DataUser>
+
+    @PUT("users/me/password")
+    suspend fun gantiPassword(@Body body: RequestChangePassword): ApiResponse<JsonElement>
+
+    @DELETE("users/me")
+    suspend fun hapusAkun(): ApiResponse<JsonElement>
+
+    // ----- Spesies dan hewan
     @GET("species")
     suspend fun daftarSpesies(@Query("q") kueri: String? = null): ApiResponse<List<DataSpecies>>
 
@@ -44,16 +55,28 @@ interface ServiceApiPocketPal {
         @Body body: RequestActivity
     ): ApiResponse<DataActivityResult>
 
-    @GET("inventory")
-    suspend fun daftarInventori(
-        @Query("category") kategori: String? = null,
-        @Query("q") kueri: String? = null
-    ): ApiResponse<List<DataInventoryItem>>
+    // ----- Jurnal
+    @GET("pets/{id}/activities")
+    suspend fun daftarJurnal(
+        @Path("id") id: Int,
+        @Query("type") jenis: String? = null,
+        @Query("q") kueri: String? = null,
+        @Query("page") halaman: Int? = null,
+        @Query("limit") batas: Int? = null
+    ): ApiResponse<List<DataActivity>>
 
+    @PUT("activities/{id}")
+    suspend fun ubahCatatan(@Path("id") id: Long, @Body body: RequestNote): ApiResponse<DataActivity>
+
+    @DELETE("activities/{id}")
+    suspend fun hapusAktivitas(@Path("id") id: Long): ApiResponse<JsonElement>
+
+    // ----- Toko dan inventori
     @GET("items")
     suspend fun daftarItem(
         @Query("category") kategori: String? = null,
-        @Query("q") kueri: String? = null
+        @Query("q") kueri: String? = null,
+        @Query("include_inactive") semua: Boolean? = null
     ): ApiResponse<List<DataItem>>
 
     @GET("items/{id}")
@@ -61,6 +84,12 @@ interface ServiceApiPocketPal {
 
     @POST("shop/purchase")
     suspend fun beliItem(@Body body: RequestPurchase): ApiResponse<DataPurchaseResult>
+
+    @GET("inventory")
+    suspend fun daftarInventori(
+        @Query("category") kategori: String? = null,
+        @Query("q") kueri: String? = null
+    ): ApiResponse<List<DataInventoryItem>>
 
     @PUT("inventory/{id}")
     suspend fun ubahJumlahInventori(
@@ -71,5 +100,66 @@ interface ServiceApiPocketPal {
     @DELETE("inventory/{id}")
     suspend fun hapusInventori(@Path("id") id: Int): ApiResponse<JsonElement>
 
-    // Endpoint reward, jurnal, profil, dan admin ditambahkan saat layarnya dikerjakan
+    // ----- Reward
+    @GET("rewards")
+    suspend fun daftarReward(
+        @Query("status") status: String? = null,
+        @Query("q") kueri: String? = null,
+        @Query("include_inactive") semua: Boolean? = null
+    ): ApiResponse<List<DataReward>>
+
+    @POST("rewards/{id}/claim")
+    suspend fun klaimReward(@Path("id") id: Int): ApiResponse<DataClaimResult>
+
+    // ----- Admin: pengguna
+    @GET("users")
+    suspend fun daftarPengguna(@Query("q") kueri: String? = null): ApiResponse<List<DataUser>>
+
+    @GET("users")
+    suspend fun daftarPengguna(
+        @Query("q") kueri: String? = null,
+        @Query("limit") batas: Int? = null
+    ): ApiResponse<List<DataUser>>
+
+    @PUT("users/{id}/role")
+    suspend fun ubahPeran(@Path("id") id: Int, @Body body: RequestRole): ApiResponse<DataUser>
+
+    @DELETE("users/{id}")
+    suspend fun hapusPengguna(@Path("id") id: Int): ApiResponse<JsonElement>
+
+    // ----- Admin: spesies
+    @POST("species")
+    suspend fun buatSpesies(@Body body: RequestSpecies): ApiResponse<DataSpecies>
+
+    @PUT("species/{id}")
+    suspend fun ubahSpesies(@Path("id") id: Int, @Body body: RequestSpecies): ApiResponse<DataSpecies>
+
+    @DELETE("species/{id}")
+    suspend fun hapusSpesies(@Path("id") id: Int): ApiResponse<JsonElement>
+
+    // ----- Admin: item
+    @POST("items")
+    suspend fun buatItem(@Body body: RequestItem): ApiResponse<DataItem>
+
+    @PUT("items/{id}")
+    suspend fun ubahItem(@Path("id") id: Int, @Body body: RequestItem): ApiResponse<DataItem>
+
+    @DELETE("items/{id}")
+    suspend fun hapusItem(@Path("id") id: Int): ApiResponse<DataDeleteMode>
+
+    // ----- Admin: reward
+    @POST("rewards")
+    suspend fun buatReward(@Body body: RequestReward): ApiResponse<DataReward>
+
+    @PUT("rewards/{id}")
+    suspend fun ubahReward(@Path("id") id: Int, @Body body: RequestReward): ApiResponse<DataReward>
+
+    @PUT("rewards/{id}")
+    suspend fun aturAktifReward(
+        @Path("id") id: Int,
+        @Body body: RequestSetRewardActive
+    ): ApiResponse<DataReward>
+
+    @DELETE("rewards/{id}")
+    suspend fun hapusReward(@Path("id") id: Int): ApiResponse<DataDeleteMode>
 }
