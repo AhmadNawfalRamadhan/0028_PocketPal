@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.example.pocketpal.R
 import com.example.pocketpal.modeldata.DataInventoryItem
 import com.example.pocketpal.modeldata.DataLevelUp
+import com.example.pocketpal.suara.EfekSuaraDialog
 import com.example.pocketpal.viewmodel.StatusUi
 import com.example.pocketpal.viewmodel.ValidasiInput
 
@@ -48,6 +49,7 @@ fun DialogPilihItem(
         onDismissRequest = onBatal,
         title = { Text(judul) },
         text = {
+            EfekSuaraDialog()
             when (status) {
                 StatusUi.Memuat -> CircularProgressIndicator()
                 is StatusUi.Error -> Column {
@@ -112,6 +114,7 @@ fun DialogDurasiTidur(onMulai: (Int) -> Unit, onBatal: () -> Unit) {
         onDismissRequest = onBatal,
         title = { Text(stringResource(R.string.judul_durasi_tidur)) },
         text = {
+            EfekSuaraDialog()
             Column {
                 Text(
                     text = stringResource(R.string.durasi_menit, menit.toInt()),
@@ -142,6 +145,7 @@ fun DialogUbahNama(namaAwal: String, onSimpan: (String) -> Unit, onBatal: () -> 
         onDismissRequest = onBatal,
         title = { Text(stringResource(R.string.ubah_nama)) },
         text = {
+            EfekSuaraDialog()
             KolomTeks(
                 nilai = nama,
                 onNilaiBerubah = { nama = it },

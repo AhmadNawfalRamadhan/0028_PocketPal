@@ -6,6 +6,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.pocketpal.R
+import com.example.pocketpal.suara.EfekSuaraDialog
 
 @Composable
 fun DialogKonfirmasi(
@@ -18,7 +19,7 @@ fun DialogKonfirmasi(
     AlertDialog(
         onDismissRequest = onBatal,
         title = { Text(judul) },
-        text = { Text(pesan) },
+        text = { EfekSuaraDialog(); Text(pesan) },
         confirmButton = { TextButton(onClick = onKonfirmasi) { Text(labelKonfirmasi) } },
         dismissButton = { TextButton(onClick = onBatal) { Text(stringResource(R.string.batal)) } }
     )
