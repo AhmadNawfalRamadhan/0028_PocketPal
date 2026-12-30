@@ -45,6 +45,7 @@ import com.example.pocketpal.view.HalamanAdminReward
 import com.example.pocketpal.view.HalamanAdminSpesies
 import com.example.pocketpal.view.HalamanJurnal
 import com.example.pocketpal.view.HalamanLaporan
+import com.example.pocketpal.view.HalamanOnboarding
 import com.example.pocketpal.view.HalamanProfil
 import com.example.pocketpal.view.HalamanReward
 
@@ -63,6 +64,7 @@ fun AplikasiPocketPalUI(
     )
 
     val sudahLogin by sesi.sudahLogin.collectAsStateWithLifecycle()
+    val sudahOnboarding by sesi.sudahOnboarding.collectAsStateWithLifecycle()
     val peran by sesi.peran.collectAsStateWithLifecycle()
     val backStack by navController.currentBackStackEntryAsState()
     val tujuan = backStack?.destination
@@ -97,6 +99,8 @@ fun AplikasiPocketPalUI(
             peran = peran,
             sudahLogin = sudahLogin,
             onKeluar = sesi::keluar,
+            sudahOnboarding = sudahOnboarding,
+            onSelesaiOnboarding = sesi::selesaiOnboarding,
             modifier = Modifier.padding(padding).consumeWindowInsets(padding)
         )
     }
@@ -116,35 +120,56 @@ fun HostNavigasi(
     navController: NavHostController,
     peran: Role?,
     sudahLogin: Boolean?,
+    sudahOnboarding: Boolean?,
+    onSelesaiOnboarding: () -> Unit,
     onKeluar: () -> Unit,
     modifier: Modifier = Modifier
+
 ) {
     NavHost(
         navController = navController,
         startDestination = GrafNavigasi.AUTH,
         modifier = modifier
     ) {
-        grafAutentikasi(navController, sudahLogin)
+        grafAutentikasi(navController, sudahLogin, sudahOnboarding, onSelesaiOnboarding)
         grafUtama(navController, peran, onKeluar)
     }
 }
 
 private fun NavGraphBuilder.grafAutentikasi(
     navController: NavHostController,
-    sudahLogin: Boolean?
+    sudahLogin: Boolean?,
+    sudahOnboarding: Boolean?,
+    onSelesaiOnboarding: () -> Unit
 ) {
     navigation(startDestination = DestinasiSplash.route, route = GrafNavigasi.AUTH) {
         composable(DestinasiSplash.route) {
             HalamanSplash(
                 sudahLogin = sudahLogin,
+                sudahOnboarding = sudahOnboarding,
                 keHome = {
                     navController.navigate(DestinasiHome.route) {
                         popUpTo(GrafNavigasi.AUTH) { inclusive = true }
                     }
                 },
+                keOnboarding = {
+                    navController.navigate(DestinasiOnboarding.route) {
+                        popUpTo(DestinasiSplash.route) { inclusive = true }
+                    }
+                },
                 keLogin = {
                     navController.navigate(DestinasiLogin.route) {
                         popUpTo(DestinasiSplash.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(DestinasiOnboarding.route) {
+            HalamanOnboarding(
+                onSelesai = {
+                    onSelesaiOnboarding()
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(DestinasiOnboarding.route) { inclusive = true }
                     }
                 }
             )

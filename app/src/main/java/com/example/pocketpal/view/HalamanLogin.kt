@@ -28,11 +28,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pocketpal.R
 import com.example.pocketpal.view.komponen.BannerMiring
 import com.example.pocketpal.view.komponen.KolomTeks
+import com.example.pocketpal.view.komponen.LogoPocketPal
 import com.example.pocketpal.view.komponen.PesanError
 import com.example.pocketpal.view.komponen.TombolMiring
 import com.example.pocketpal.viewmodel.AuthViewModel
 import com.example.pocketpal.viewmodel.PenyediaViewModel
 import com.example.pocketpal.viewmodel.ValidasiInput
+import androidx.compose.ui.text.style.TextAlign
 
 @Composable
 fun HalamanLogin(
@@ -70,13 +72,20 @@ fun HalamanLogin(
             .padding(24.dp)
             .imePadding(),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.Start
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        LogoPocketPal(
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = 8.dp)
+        )
         BannerMiring(stringResource(R.string.judul_login))
         Text(
             text = stringResource(R.string.tagline),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onBackground
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
         )
 
         KolomTeks(

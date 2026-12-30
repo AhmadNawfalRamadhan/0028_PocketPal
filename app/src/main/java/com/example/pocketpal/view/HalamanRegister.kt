@@ -30,6 +30,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.pocketpal.R
 import com.example.pocketpal.view.komponen.BannerMiring
 import com.example.pocketpal.view.komponen.KolomTeks
+import com.example.pocketpal.view.komponen.LogoPocketPal
 import com.example.pocketpal.view.komponen.PesanError
 import com.example.pocketpal.view.komponen.TombolMiring
 import com.example.pocketpal.viewmodel.AuthViewModel
@@ -83,6 +84,11 @@ fun HalamanRegister(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.Start
     ) {
+        LogoPocketPal(
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+            ukuran = 64.dp,
+            tampilkanNama = false
+        )
         BannerMiring(stringResource(R.string.judul_register))
 
         KolomTeks(username, { username = it }, stringResource(R.string.username), error = errUser)
