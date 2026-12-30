@@ -8,6 +8,7 @@ import com.example.pocketpal.apiservice.PenyisipToken
 import com.example.pocketpal.apiservice.ServiceApiAuth
 import com.example.pocketpal.apiservice.ServiceApiPocketPal
 import com.example.pocketpal.penyimpanan.ManajerEnkripsi
+import com.example.pocketpal.penyimpanan.PenyimpanOnboarding
 import com.example.pocketpal.penyimpanan.PenyimpanToken
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
@@ -29,6 +30,7 @@ interface ContainerApp {
     val repositoryProfil: RepositoryProfil
     val repositoryAdmin: RepositoryAdmin
     val penyimpananFile: PenyimpananFile
+    val penyimpanOnboarding: PenyimpanOnboarding
 }
 
 
@@ -45,7 +47,7 @@ class DefaultContainerApp(private val context: Context) : ContainerApp {
         .readTimeout(15, TimeUnit.SECONDS)
         .addInterceptor(
             HttpLoggingInterceptor().apply {
-                level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY
+                level = if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BASIC
                 else HttpLoggingInterceptor.Level.NONE
                 redactHeader("Authorization")
             }
@@ -113,6 +115,8 @@ class DefaultContainerApp(private val context: Context) : ContainerApp {
     }
 
     override val penyimpananFile: PenyimpananFile by lazy { PenyimpananFile(context) }
+
+    override val penyimpanOnboarding: PenyimpanOnboarding by lazy { PenyimpanOnboarding(context) }
 }
 
 class AplikasiPocketPal : Application() {

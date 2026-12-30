@@ -16,3 +16,8 @@ object DestinasiRegister : DestinasiNavigasi {
     override val route = "register"
     override val titleRes = R.string.judul_register
 }
+
+object DestinasiOnboarding : DestinasiNavigasi {
+    override val route = "onboarding"
+    override val titleRes = R.string.app_name
+}

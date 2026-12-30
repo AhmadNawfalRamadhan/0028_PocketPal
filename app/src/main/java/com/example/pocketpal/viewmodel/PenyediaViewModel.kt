@@ -14,7 +14,7 @@ object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer {
             val c = aplikasiPocketPal().container
-            SesiViewModel(c.penyimpanToken, c.repositoryAuth)
+            SesiViewModel(c.penyimpanToken, c.penyimpanOnboarding, c.repositoryAuth)
         }
         initializer { AuthViewModel(aplikasiPocketPal().container.repositoryAuth) }
         initializer { DaftarHewanViewModel(aplikasiPocketPal().container.repositoryHewan) }

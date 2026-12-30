@@ -10,6 +10,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
@@ -22,6 +23,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -53,7 +55,9 @@ fun VisualHewan(
     animasi: Boolean = true
 ) {
     val ekspresi = ekspresiDari(mood, tidur)
-    val geometri = GEOMETRI[spesies.trim().uppercase()] ?: GEOMETRI_UMUM
+    val geometri = remember(spesies) {
+        GEOMETRI[spesies.trim().uppercase()] ?: geometriOtomatis(spesies)
+    }
     val transisi = rememberInfiniteTransition(label = "hewan")
 
     val napas = transisi.animateFloat(
@@ -186,23 +190,144 @@ private val BENTUK_HAMSTER = listOf(
     Bentuk.Oval(59f, 70f, 5.5f, 4.2f, Color(0xFFF3B0A0), 2.4f),
 )
 
-private val BENTUK_UMUM = listOf(
-    Bentuk.Oval(50f, 72f, 24f, 22f, Color(0xFFFFE600), 2.4f),
-    Bentuk.Oval(50f, 77f, 14f, 13f, Color(0xFFFFF6A8), 0f),
-    Bentuk.Oval(37f, 92f, 9f, 5f, Color(0xFFFFE600), 2.4f),
-    Bentuk.Oval(63f, 92f, 9f, 5f, Color(0xFFFFE600), 2.4f),
-    Bentuk.Oval(31f, 25f, 7f, 7f, Color(0xFFFFE600), 2.4f),
-    Bentuk.Oval(69f, 25f, 7f, 7f, Color(0xFFFFE600), 2.4f),
-    Bentuk.Oval(50f, 44f, 27f, 23f, Color(0xFFFFE600), 2.4f),
+private val BENTUK_KUDA = listOf(
+    Bentuk.Oval(50f, 84f, 24f, 18f, Color(0xFFB5793F), 2.4f),
+    Bentuk.Oval(37f, 95f, 8f, 4f, Color(0xFFB5793F), 2.4f),
+    Bentuk.Oval(63f, 95f, 8f, 4f, Color(0xFFB5793F), 2.4f),
+    Bentuk.Oval(50f, 46f, 26f, 31f, Color(0xFF6B4524), 2.4f),
+    Bentuk.Poligon(listOf(37f to 24f, 35f to 2f, 47f to 16f), Color(0xFFB5793F), 2.4f),
+    Bentuk.Poligon(listOf(63f to 24f, 65f to 2f, 53f to 16f), Color(0xFFB5793F), 2.4f),
+    Bentuk.Poligon(listOf(39f to 18f, 38f to 8f, 44f to 15f), Color(0xFFF7A4A4), 0f),
+    Bentuk.Poligon(listOf(61f to 18f, 62f to 8f, 56f to 15f), Color(0xFFF7A4A4), 0f),
+    Bentuk.Oval(50f, 40f, 20f, 27f, Color(0xFFB5793F), 2.4f),
+    Bentuk.Oval(50f, 38f, 4.2f, 17f, Color(0xFFFFFFFF), 0f),
+    Bentuk.Poligon(listOf(40f to 15f, 60f to 15f, 56f to 27f, 50f to 21f, 44f to 27f), Color(0xFF6B4524), 2.4f),
+    Bentuk.Oval(50f, 61f, 13f, 10f, Color(0xFFE3C08F), 0f),
+    Bentuk.Oval(44f, 60f, 2.2f, 1.6f, Color(0xFF111111), 0f),
+    Bentuk.Oval(56f, 60f, 2.2f, 1.6f, Color(0xFF111111), 0f),
 )
 
-private val GEOMETRI_UMUM = Geometri(BENTUK_UMUM, 44f, 11f, 3.8f, 54f, false)
+
+// ---------- spesies buatan admin: bentuk dibuat otomatis dari namanya ----------
+
+private enum class Telinga { BULAT, LANCIP, PANJANG, KULAI, TANDUK, TANPA }
+
+private class Resep(
+    val kata: List<String>,
+    val warna: Color? = null,
+    val telinga: Telinga? = null,
+    val warnaTelinga: Color? = null,
+    val moncong: Boolean? = null,
+    val hidung: Color? = null,
+    val surai: Boolean = false,
+    val paruh: Boolean = false
+)
+
+private val DAFTAR_RESEP = listOf(
+    Resep(listOf("kuda", "horse", "pony", "zebra"), Color(0xFFB5793F), Telinga.LANCIP, moncong = true, surai = true),
+    Resep(listOf("sapi", "cow", "banteng", "kerbau"), Color(0xFFF1EDE6), Telinga.TANDUK, moncong = true, hidung = Color(0xFFF7A4A4)),
+    Resep(listOf("kambing", "goat"), Color(0xFFE6E0D4), Telinga.TANDUK, moncong = true),
+    Resep(listOf("domba", "sheep"), Color(0xFFF4F4F4), Telinga.KULAI, moncong = true, surai = true),
+    Resep(listOf("babi", "pig"), Color(0xFFF7B6C2), Telinga.KULAI, moncong = true, hidung = Color(0xFFD9778B)),
+    Resep(listOf("burung", "bird", "ayam", "chicken", "bebek", "duck", "beo", "merpati", "penguin"), Color(0xFF6EC6FF), Telinga.TANPA, paruh = true),
+    Resep(listOf("panda", "beruang", "bear"), Color(0xFFF5F2EE), Telinga.BULAT, warnaTelinga = Color(0xFF111111), moncong = true),
+    Resep(listOf("rubah", "fox", "serigala", "wolf"), Color(0xFFE8793A), Telinga.LANCIP, moncong = true),
+    Resep(listOf("tikus", "mouse", "rat"), Color(0xFFB9B9C4), Telinga.BULAT, hidung = Color(0xFFF7A4A4)),
+    Resep(listOf("singa", "lion"), Color(0xFFE3A94B), Telinga.BULAT, moncong = true, surai = true),
+    Resep(listOf("harimau", "tiger", "macan"), Color(0xFFF0A02E), Telinga.BULAT, moncong = true),
+    Resep(listOf("monyet", "monkey"), Color(0xFFA06A3C), Telinga.BULAT, moncong = true),
+    Resep(listOf("rusa", "deer"), Color(0xFFC9915A), Telinga.TANDUK, moncong = true)
+)
+
+private fun geometriOtomatis(nama: String): Geometri {
+    val n = nama.trim().lowercase()
+    val h = n.fold(7) { a, c -> a * 31 + c.code } and 0x7fffffff
+    val resep = DAFTAR_RESEP.firstOrNull { r -> r.kata.any { n.contains(it) } }
+
+    val warna = resep?.warna ?: Color.hsv((h % 360).toFloat(), 0.5f, 0.98f)
+    val terang = lerp(warna, PUTIH, 0.55f)
+    val gelap = lerp(warna, HITAM, 0.3f)
+    val telinga = resep?.telinga ?: Telinga.entries[(h / 360) % 5]
+    val warnaTelinga = resep?.warnaTelinga ?: if (telinga == Telinga.KULAI) gelap else warna
+    val moncong = resep?.moncong ?: (((h shr 9) and 1) == 1)
+    val paruh = resep?.paruh == true
+    val hidung = resep?.hidung ?: HITAM
+    val tanduk = Color(0xFFF3E3B8)
+
+    val b = mutableListOf<Bentuk>()
+    fun o(cx: Float, cy: Float, rx: Float, ry: Float, isi: Color, g: Float = 2.4f) {
+        b += Bentuk.Oval(cx, cy, rx, ry, isi, g)
+    }
+    fun p(titik: List<Pair<Float, Float>>, isi: Color, g: Float = 2.4f) {
+        b += Bentuk.Poligon(titik, isi, g)
+    }
+
+    // ekor, badan, perut, kaki
+    o(74f, 86f, 7f, 7f, warna)
+    o(50f, 72f, 24f, 22f, warna)
+    o(50f, 77f, 14f, 13f, terang, 0f)
+    o(37f, 92f, 9f, 5f, warna)
+    o(63f, 92f, 9f, 5f, warna)
+
+    // telinga atau tanduk yang berada di belakang kepala
+    when (telinga) {
+        Telinga.BULAT -> {
+            o(31f, 25f, 8f, 8f, warnaTelinga); o(69f, 25f, 8f, 8f, warnaTelinga)
+            if (resep?.warnaTelinga == null) {
+                o(31f, 26f, 4.2f, 4.2f, PIPI, 0f); o(69f, 26f, 4.2f, 4.2f, PIPI, 0f)
+            }
+        }
+        Telinga.LANCIP -> {
+            p(listOf(26f to 36f, 29f to 11f, 47f to 25f), warnaTelinga)
+            p(listOf(74f to 36f, 71f to 11f, 53f to 25f), warnaTelinga)
+            p(listOf(31f to 30f, 33f to 18f, 41f to 26f), PIPI, 0f)
+            p(listOf(69f to 30f, 67f to 18f, 59f to 26f), PIPI, 0f)
+        }
+        Telinga.PANJANG -> {
+            o(38f, 17f, 8.5f, 20f, warnaTelinga); o(62f, 17f, 8.5f, 20f, warnaTelinga)
+            o(38f, 18f, 4f, 14f, PIPI, 0f); o(62f, 18f, 4f, 14f, PIPI, 0f)
+        }
+        Telinga.TANDUK -> {
+            o(25f, 32f, 6f, 5f, warna); o(75f, 32f, 6f, 5f, warna)
+            p(listOf(37f to 27f, 33f to 8f, 45f to 24f), tanduk)
+            p(listOf(63f to 27f, 67f to 8f, 55f to 24f), tanduk)
+        }
+        else -> Unit
+    }
+
+    // surai atau bulu tebal di belakang kepala
+    if (resep?.surai == true) o(50f, 43f, 34f, 30f, gelap)
+
+    // kepala
+    o(50f, 44f, 27f, 23f, warna)
+    if (telinga == Telinga.KULAI) {
+        o(24f, 46f, 8.5f, 16f, warnaTelinga); o(76f, 46f, 8.5f, 16f, warnaTelinga)
+    }
+
+    // moncong, hidung, paruh
+    if (moncong) o(50f, 54f, 13f, 9.5f, terang, 0f)
+    if (paruh) {
+        p(listOf(44f to 49f, 56f to 49f, 50f to 56f), Color(0xFFF5A623), 1.8f)
+    } else {
+        o(50f, 49f, if (moncong) 4.6f else 3f, if (moncong) 3.3f else 2.2f, hidung, 0f)
+    }
+
+    return Geometri(
+        bentuk = b,
+        ey = if (moncong) 42f else 44f,
+        ex = if (moncong) 12f else 11f,
+        er = 3.6f,
+        my = when { paruh -> 59f; moncong -> 56f; else -> 54f },
+        mulutW = false
+    )
+}
 
 private val GEOMETRI: Map<String, Geometri> = mapOf(
     "KUCING" to Geometri(BENTUK_KUCING, 43f, 11f, 3.6f, 53.5f, true),
     "ANJING" to Geometri(BENTUK_ANJING, 42f, 12f, 3.6f, 56f, false),
     "KELINCI" to Geometri(BENTUK_KELINCI, 44f, 11f, 3.6f, 54f, true),
-    "HAMSTER" to Geometri(BENTUK_HAMSTER, 44f, 13f, 3.4f, 54.5f, true)
+    "HAMSTER" to Geometri(BENTUK_HAMSTER, 44f, 13f, 3.4f, 54.5f, true),
+    "KUDA" to Geometri(BENTUK_KUDA, 36f, 14f, 3.6f, 66f, false)
 )
 
 // ---------- penggambaran ----------
